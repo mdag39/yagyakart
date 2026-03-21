@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yagyakart — Easing Your Spiritual Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --saffron:    #E8650A;
+  --saffron-lt: #F5880A;
+  --gold:       #C8992A;
+  --gold-lt:    #F0C040;
+  --gold-pale:  #FDE68A;
+  --crimson:    #7B1212;
+  --flame-hi:   #FFB300;
+  --flame-lo:   #E8400A;
+  --cream:      #FFF8DC;
+  --cream-dk:   #F5EDCA;
+  --cream-md:   #FAF0D0;
+  --sand:       #ECD9A0;
+  --brown-dk:   #2B0F00;
+  --brown-md:   #4A1A00;
+  --brown-lt:   #7A3B1E;
+  --text-main:  #2B0F00;
+  --text-muted: #7A5C3A;
+  --border:     rgba(200,153,42,0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text-main);
+  font-family: 'EB Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ── STAR TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 8 L43 30 L65 30 L48 44 L55 66 L40 52 L25 66 L32 44 L15 30 L37 30 Z' fill='%23C8992A' fill-opacity='0.028'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--cream-dk); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--saffron), var(--gold)); border-radius: 4px; }
+
+/* ══════════════════════════
+   SECTION 1 — HERO
+══════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 110% 80% at 50% -10%, rgba(240,192,64,0.22) 0%, transparent 60%),
+              radial-gradient(ellipse 70% 60% at 80% 60%, rgba(232,101,10,0.1) 0%, transparent 55%),
+              radial-gradient(ellipse 50% 50% at 15% 70%, rgba(200,153,42,0.1) 0%, transparent 50%),
+              linear-gradient(180deg, #FFFAE0 0%, #FFF8DC 50%, #F9EDBA 100%);
+}
+
+/* Temple arch frame */
+.hero-arch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 720px; height: 580px;
+  border: 1.5px solid rgba(200,153,42,0.22);
+  border-top-left-radius: 360px; border-top-right-radius: 360px;
+  border-bottom: none; pointer-events: none;
+}
+.hero-arch::after {
+  content: '';
+  position: absolute; top: 10px; left: 10px; right: 10px; bottom: 0;
+  border: 1px solid rgba(200,153,42,0.12);
+  border-top-left-radius: 360px; border-top-right-radius: 360px;
+  border-bottom: none;
+}
+
+/* Ornamental corner flourishes */
+.corner-flourish {
+  position: absolute; width: 80px; height: 80px;
+  pointer-events: none; opacity: 0.55;
+}
+.cf-tl { top: 24px; left: 24px; }
+.cf-tr { top: 24px; right: 24px; transform: scaleX(-1); }
+.cf-bl { bottom: 0; left: 24px; transform: scaleY(-1); }
+.cf-br { bottom: 0; right: 24px; transform: scale(-1,-1); }
+
+/* Particles */
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--gold-lt);
+  animation: rise linear infinite;
+  pointer-events: none;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  8%   { opacity: 0.9; }
+  85%  { opacity: 0.3; }
+  100% { transform: translateY(-380px) translateX(var(--d)) scale(0.2); opacity: 0; }
+}
+
+/* ── LOGO BLOCK ── */
+.logo-block {
+  position: relative; z-index: 2;
+  text-align: center;
+  animation: hero-entrance 1.1s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes hero-entrance {
+  0%   { opacity: 0; transform: translateY(40px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* CSS-recreated logo wordmark matching Yatra One + flame + trishul feel */
+.logo-wordmark {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.logo-line1 {
+  display: block;
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(64px, 10vw, 108px);
+  background: linear-gradient(165deg, #FF8C00 0%, #E85A00 30%, #C8400A 55%, #F0A800 80%, #E07000 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 18px rgba(232,101,10,0.28));
+  letter-spacing: -0.01em;
+}
+.logo-line2 {
+  display: block;
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(64px, 10vw, 108px);
+  background: linear-gradient(165deg, #F0A800 0%, #E07000 30%, #C85000 55%, #F5B800 80%, #D06000 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 18px rgba(200,80,10,0.22));
+  letter-spacing: -0.01em;
+  margin-top: -10px;
+}
+
+/* Flame above logo */
+.logo-flame {
+  position: absolute;
+  top: -52px; left: 50%; transform: translateX(-50%);
+  font-size: 48px;
+  animation: flicker 1.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 12px rgba(255,140,0,0.7));
+}
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scaleY(1)   rotate(-2deg); filter: drop-shadow(0 0 8px rgba(255,140,0,0.6)); }
+  50%  { transform: translateX(-50%) scaleY(1.08) rotate(1deg);  filter: drop-shadow(0 0 18px rgba(255,140,0,0.9)); }
+  100% { transform: translateX(-50%) scaleY(0.95) rotate(-1deg); filter: drop-shadow(0 0 10px rgba(255,140,0,0.65)); }
+}
+
+/* Trishul accent */
+.logo-trishul {
+  position: absolute;
+  top: 50%; right: -56px; transform: translateY(-50%);
+  font-size: 38px; opacity: 0.75;
+  animation: trishul-glow 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px rgba(232,101,10,0.5));
+}
+@keyframes trishul-glow {
+  0%   { opacity: 0.6; filter: drop-shadow(0 0 6px rgba(232,101,10,0.4)); }
+  100% { opacity: 0.9; filter: drop-shadow(0 0 14px rgba(232,101,10,0.7)); }
+}
+
+/* Gold underline stripe below logo */
+.logo-stripe {
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--saffron) 20%, var(--gold-lt) 50%, var(--saffron) 80%, transparent);
+  margin: 10px auto 18px;
+  border-radius: 2px;
+}
+
+.logo-tagline {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(13px, 1.8vw, 18px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  font-weight: 600;
+  animation: hero-entrance 1.3s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Sanskrit shloka below tagline */
+.hero-shloka {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 15px;
+  color: var(--text-muted);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+  animation: hero-entrance 1.4s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* CTA row */
+.hero-cta {
+  display: flex; gap: 16px; justify-content: center;
+  margin-top: 32px;
+  animation: hero-entrance 1.4s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+.btn-primary {
+  font-family: 'Cinzel', serif; font-size: 12.5px;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--saffron-lt), var(--crimson));
+  color: white; border: none;
+  padding: 13px 32px; border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 3px 18px rgba(232,101,10,0.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,101,10,0.55); }
+.btn-outline {
+  font-family: 'Cinzel', serif; font-size: 12.5px;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  background: transparent;
+  color: var(--crimson); border: 1.5px solid var(--crimson);
+  padding: 13px 32px; border-radius: 4px;
+  cursor: pointer; transition: all .2s;
+}
+.btn-outline:hover { background: var(--crimson); color: white; }
+
+/* Trust row */
+.hero-trust {
+  display: flex; gap: 28px; justify-content: center;
+  margin-top: 36px;
+  animation: hero-entrance 1.5s 0.65s cubic-bezier(0.22,1,0.36,1) both;
+  flex-wrap: wrap;
+}
+.trust-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--border);
+  border-radius: 30px; padding: 6px 16px;
+  font-family: 'Cinzel', serif; font-size: 11px;
+  letter-spacing: 0.08em; color: var(--brown-lt);
+  backdrop-filter: blur(6px);
+}
+.trust-pill span { font-size: 14px; }
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: 'Cinzel', serif; font-size: 10px;
+  letter-spacing: 0.18em; color: var(--text-muted);
+  text-transform: uppercase; opacity: 0.6;
+  animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,100%{ transform: translateX(-50%) translateY(0); }
+  50%    { transform: translateX(-50%) translateY(6px); }
+}
+.scroll-arrow { font-size: 18px; color: var(--gold); }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  background: var(--crimson);
+  overflow: hidden; padding: 12px 0;
+  position: relative; z-index: 1;
+}
+.marquee-inner {
+  display: flex; gap: 48px;
+  animation: scroll-left 20s linear infinite;
+  white-space: nowrap;
+}
+.marquee-inner span {
+  font-family: 'Cinzel', serif; font-size: 12px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold-pale);
+  display: flex; align-items: center; gap: 14px;
+}
+.marquee-inner span i { font-style: normal; font-size: 15px; color: var(--gold-lt); }
+@keyframes scroll-left {
+  0%  { transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+
+/* ══════════════════════════
+   SECTION SHARED
+══════════════════════════ */
+section { position: relative; z-index: 1; }
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.kl { width: 34px; height: 1px; background: var(--gold); opacity: 0.7; }
+.sec-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(26px, 3.2vw, 40px); font-weight: 700;
+  color: var(--crimson); line-height: 1.18; margin-bottom: 14px;
+}
+.sec-title span {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.sec-body { font-size: 16.5px; color: var(--text-muted); line-height: 1.78; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.delay1 { transition-delay: .12s; }
+.reveal.delay2 { transition-delay: .24s; }
+.reveal.delay3 { transition-delay: .36s; }
+
+/* ══════════════════════════
+   SECTION 2 — ABOUT / STORY
+══════════════════════════ */
+.about-section { padding: 100px 0; }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-ring {
+  width: 340px; height: 340px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at 40% 40%, rgba(240,192,64,0.1), transparent 65%);
+}
+.about-ring::before {
+  content: '';
+  position: absolute; inset: 10px;
+  border-radius: 50%; border: 1px solid rgba(200,153,42,0.18);
+}
+.about-ring::after {
+  content: '';
+  position: absolute; inset: 22px;
+  border-radius: 50%; border: 1px dashed rgba(200,153,42,0.14);
+}
+.about-center-icon {
+  font-size: 90px; position: relative; z-index: 1;
+  animation: float-icon 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 22px rgba(232,101,10,0.3));
+}
+@keyframes float-icon {
+  0%,100%{ transform: translateY(0); }
+  50%    { transform: translateY(-12px); }
+}
+/* Orbiting dots */
+.orbit-dot {
+  position: absolute; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--saffron);
+  box-shadow: 0 0 8px rgba(232,101,10,0.6);
+}
+.od1 { animation: orbit1 6s linear infinite; }
+.od2 { animation: orbit1 9s linear infinite reverse; background: var(--gold); width: 7px; height: 7px; }
+.od3 { animation: orbit1 12s linear infinite; background: var(--crimson); width: 6px; height: 6px; }
+@keyframes orbit1 {
+  0%   { transform: rotate(0deg)   translateX(155px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(155px) rotate(-360deg); }
+}
+
+.about-year-badge {
+  position: absolute; bottom: 10px; right: -10px;
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 14px 18px; text-align: center;
+  box-shadow: 0 4px 20px rgba(200,153,42,0.15);
+}
+.ayb-num { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--saffron); line-height: 1; }
+.ayb-lbl { font-size: 11px; color: var(--text-muted); font-family: 'Cinzel', serif; letter-spacing: 0.1em; margin-top: 3px; }
+
+.about-text .sec-body { margin-bottom: 24px; }
+.about-pillars { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+.pillar {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 18px;
+  background: white; border: 1px solid var(--border); border-radius: 10px;
+  border-left: 3px solid var(--saffron);
+}
+.pillar-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.pillar-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 3px; }
+.pillar-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+
+/* ══════════════════════════
+   SECTION 3 — VISION
+══════════════════════════ */
+.vision-section {
+  background: linear-gradient(160deg, var(--brown-dk) 0%, var(--brown-md) 55%, #3A1000 100%);
+  padding: 100px 0;
+  overflow: hidden;
+}
+.vision-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='rgba(200,153,42,0.07)' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='rgba(200,153,42,0.05)' stroke-width='1'/%3E%3Cline x1='50' y1='8' x2='50' y2='92' stroke='rgba(200,153,42,0.04)' stroke-width='1'/%3E%3Cline x1='8' y1='50' x2='92' y2='50' stroke='rgba(200,153,42,0.04)' stroke-width='1'/%3E%3C/svg%3E") center/120px;
+}
+.vision-section .sec-kicker { color: var(--gold-lt); }
+.vision-section .sec-title { color: white; }
+.vision-section .kl { background: var(--gold-lt); }
+
+.vision-center { text-align: center; margin-bottom: 64px; }
+
+.vision-statement {
+  max-width: 700px; margin: 0 auto 48px;
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-style: italic;
+  color: rgba(255,248,220,0.85);
+  line-height: 1.75;
+  border-left: 3px solid var(--gold);
+  padding-left: 28px;
+  text-align: left;
+}
+.vision-statement em { color: var(--gold-lt); font-style: normal; }
+
+.vision-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.vision-card {
+  background: rgba(255,248,220,0.04);
+  border: 1px solid rgba(200,153,42,0.2);
+  border-radius: 12px; padding: 32px 24px;
+  text-align: center;
+  transition: background .25s, border-color .25s, transform .25s;
+}
+.vision-card:hover {
+  background: rgba(255,248,220,0.07);
+  border-color: rgba(200,153,42,0.45);
+  transform: translateY(-4px);
+}
+.vc-icon {
+  font-size: 38px; margin-bottom: 16px; display: block;
+  filter: drop-shadow(0 0 10px rgba(240,192,64,0.3));
+}
+.vc-title {
+  font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600;
+  color: var(--gold-pale); letter-spacing: 0.06em; margin-bottom: 10px;
+}
+.vc-body { font-size: 14px; color: rgba(255,248,220,0.58); line-height: 1.65; }
+
+/* ══════════════════════════
+   SECTION 4 — WHAT WE OFFER
+══════════════════════════ */
+.offer-section { padding: 100px 0; background: var(--cream-md); }
+.offer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  margin-top: 52px;
+}
+.offer-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+  cursor: default;
+}
+.offer-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(200,153,42,0.18); }
+.oc-top {
+  height: 130px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+  position: relative;
+}
+.oc-top::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+}
+.oc-body { padding: 20px 22px 24px; }
+.oc-cat {
+  font-family: 'Cinzel', serif; font-size: 10.5px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+.oc-title { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+.oc-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+/* offer colors */
+.bg1 { background: linear-gradient(145deg, #FFF0DC, #FFDDAA); }
+.bg2 { background: linear-gradient(145deg, #F5EDCC, #EDD9A0); }
+.bg3 { background: linear-gradient(145deg, #FAE8CC, #F0D498); }
+.bg4 { background: linear-gradient(145deg, #EDE0C4, #DEC898); }
+.bg5 { background: linear-gradient(145deg, #F8E4BC, #EDD088); }
+.bg6 { background: linear-gradient(145deg, #F2DEB8, #E5C880); }
+
+/* ══════════════════════════
+   SECTION 5 — PROMISE
+══════════════════════════ */
+.promise-section { padding: 100px 0; }
+.promise-banner {
+  background: linear-gradient(115deg, var(--crimson) 0%, #5C0A0A 60%, #3D0000 100%);
+  border-radius: 20px; padding: 56px 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+  position: relative; overflow: hidden;
+}
+.promise-banner::before {
+  content: 'ॐ';
+  position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 220px; line-height: 1;
+  color: rgba(200,153,42,0.06);
+  pointer-events: none;
+}
+.pb-left { position: relative; z-index: 1; flex: 1; }
+.pb-kicker {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  letter-spacing: 0.22em; color: var(--gold-lt); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.pb-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(24px, 2.8vw, 36px); font-weight: 700;
+  color: white; line-height: 1.2; margin-bottom: 12px;
+}
+.pb-title span { color: var(--gold-lt); }
+.pb-sub { font-size: 15.5px; color: rgba(255,248,220,0.65); line-height: 1.7; max-width: 440px; }
+
+.pb-right { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; }
+.pb-stat {
+  background: rgba(255,248,220,0.07);
+  border: 1px solid rgba(200,153,42,0.25);
+  border-radius: 12px; padding: 16px 24px; text-align: center; min-width: 130px;
+}
+.pb-num { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+.pb-lbl { font-size: 11px; color: rgba(255,248,220,0.55); font-family: 'Cinzel', serif; letter-spacing: 0.1em; margin-top: 4px; }
+.pb-stats-row { display: flex; gap: 16px; }
+
+/* ══════════════════════════
+   SECTION 6 — CLOSING CTA
+══════════════════════════ */
+.cta-section { padding: 96px 0; text-align: center; }
+.cta-om {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 52px; color: var(--saffron);
+  display: block; margin-bottom: 20px;
+  filter: drop-shadow(0 0 16px rgba(232,101,10,0.35));
+  animation: pulse-om 3.5s ease-in-out infinite;
+}
+@keyframes pulse-om {
+  0%,100%{ transform: scale(1); opacity: 0.9; }
+  50%    { transform: scale(1.06); opacity: 1; }
+}
+.cta-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+  color: var(--crimson); line-height: 1.2; margin-bottom: 14px;
+}
+.cta-sub {
+  font-size: 17px; color: var(--text-muted); max-width: 500px; margin: 0 auto 36px;
+  font-style: italic;
+}
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Divider strip */
+.divider-strip {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 40px; max-width: 1100px; margin: 0 auto;
+}
+.ds-line { flex: 1; height: 1px; background: var(--border); }
+.ds-icon { font-size: 20px; color: var(--gold); opacity: 0.7; }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  background: var(--brown-dk);
+  padding: 48px 40px 0;
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--saffron-lt), var(--gold), var(--crimson));
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 28px; padding-bottom: 36px;
+  border-bottom: 1px solid rgba(200,153,42,0.12);
+}
+.footer-brand-col { display: flex; flex-direction: column; gap: 8px; }
+.footer-logo-text {
+  font-family: 'Yatra One', cursive;
+  font-size: 28px;
+  background: linear-gradient(135deg, #FF8C00, #C8400A, #F0A800);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.footer-shloka {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 13px; color: var(--gold); font-style: italic;
+  letter-spacing: 0.04em;
+}
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links a {
+  text-decoration: none; font-family: 'Cinzel', serif;
+  font-size: 12px; letter-spacing: 0.08em;
+  color: rgba(255,248,220,0.45); transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  padding: 18px 0; text-align: center;
+  font-family: 'Cinzel', serif; font-size: 11.5px;
+  color: rgba(255,248,220,0.3); letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { display: none; }
+  .vision-grid { grid-template-columns: 1fr 1fr; }
+  .offer-grid { grid-template-columns: 1fr 1fr; }
+  .promise-banner { flex-direction: column; padding: 40px 32px; }
+  .pb-stats-row { flex-direction: row; }
+}
+@media (max-width: 600px) {
+  .section-wrap { padding: 0 20px; }
+  .vision-grid { grid-template-columns: 1fr; }
+  .offer-grid { grid-template-columns: 1fr; }
+  .hero-arch { width: 96vw; }
+  .logo-trishul { display: none; }
+  .promise-banner { padding: 32px 20px; }
+  .pb-stats-row { flex-wrap: wrap; }
+  footer { padding: 40px 20px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section class="hero" id="home">
+  <!-- Temple arch -->
+  <div class="hero-arch"></div>
+
+  <!-- SVG corner flourishes -->
+  <svg class="corner-flourish cf-tl" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 76 Q4 4 76 4" stroke="#C8992A" stroke-width="1.5" fill="none"/>
+    <path d="M4 60 Q20 4 60 4" stroke="#C8992A" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <circle cx="4" cy="76" r="3" fill="#C8992A" opacity="0.6"/>
+    <circle cx="76" cy="4" r="3" fill="#C8992A" opacity="0.6"/>
+    <path d="M4 44 L14 34 L4 24" stroke="#E8650A" stroke-width="1" fill="none" opacity="0.5"/>
+    <path d="M44 4 L34 14 L24 4" stroke="#E8650A" stroke-width="1" fill="none" opacity="0.5"/>
+  </svg>
+  <svg class="corner-flourish cf-tr" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 76 Q4 4 76 4" stroke="#C8992A" stroke-width="1.5" fill="none"/>
+    <path d="M4 60 Q20 4 60 4" stroke="#C8992A" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <circle cx="4" cy="76" r="3" fill="#C8992A" opacity="0.6"/>
+    <circle cx="76" cy="4" r="3" fill="#C8992A" opacity="0.6"/>
+    <path d="M4 44 L14 34 L4 24" stroke="#E8650A" stroke-width="1" fill="none" opacity="0.5"/>
+    <path d="M44 4 L34 14 L24 4" stroke="#E8650A" stroke-width="1" fill="none" opacity="0.5"/>
+  </svg>
+
+  <!-- Logo block -->
+  <div class="logo-block" style="position:relative;z-index:2;text-align:center;">
+    <div class="logo-wordmark">
+      <div class="logo-flame">🔥</div>
+      <span class="logo-line1">yagyakart</span>
+      <div class="logo-trishul">𑁍</div>
+    </div>
+    <div class="logo-stripe"></div>
+    <div class="logo-tagline">Easing Your Spiritual Journey</div>
+    <div class="hero-shloka">यज्ञो दानं तपश्चैव — Sacrifice, Charity, Austerity</div>
+
+    <div class="hero-cta">
+      <button class="btn-primary">Explore Our Store</button>
+      <button class="btn-outline">Our Story</button>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-pill"><span>🌿</span> 100% Natural</div>
+      <div class="trust-pill"><span>🕉️</span> Vedic Formulas</div>
+      <div class="trust-pill"><span>✨</span> Lab Certified</div>
+      <div class="trust-pill"><span>🇮🇳</span> Made in Bharat</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-arrow">↓</div>
+    <span>Scroll to Explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span><i>✦</i> Hawan Samagri</span><span><i>✦</i> Wet Dhoop</span>
+    <span><i>✦</i> Agarbatti</span><span><i>✦</i> Sacred Herbs</span>
+    <span><i>✦</i> Guggal & Loban</span><span><i>✦</i> Puja Thali</span>
+    <span><i>✦</i> Rudraksha Mala</span><span><i>✦</i> Camphor</span>
+    <span><i>✦</i> Cow Ghee Diyas</span><span><i>✦</i> Chandan Powder</span>
+    <!-- duplicate for seamless loop -->
+    <span><i>✦</i> Hawan Samagri</span><span><i>✦</i> Wet Dhoop</span>
+    <span><i>✦</i> Agarbatti</span><span><i>✦</i> Sacred Herbs</span>
+    <span><i>✦</i> Guggal & Loban</span><span><i>✦</i> Puja Thali</span>
+    <span><i>✦</i> Rudraksha Mala</span><span><i>✦</i> Camphor</span>
+    <span><i>✦</i> Cow Ghee Diyas</span><span><i>✦</i> Chandan Powder</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════ ABOUT ══════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-ring">
+          <div class="orbit-dot od1"></div>
+          <div class="orbit-dot od2"></div>
+          <div class="orbit-dot od3"></div>
+          <div class="about-center-icon">🪔</div>
+        </div>
+        <div class="about-year-badge">
+          <div class="ayb-num">50K+</div>
+          <div class="ayb-lbl">Devotees Served</div>
+        </div>
+      </div>
+
+      <div class="about-text reveal delay1">
+        <div class="sec-kicker"><div class="kl"></div>Our Story<div class="kl"></div></div>
+        <h2 class="sec-title">Born from <span>Devotion,</span><br>Rooted in Tradition</h2>
+        <p class="sec-body">
+          Yagyakart was born from a simple but deeply felt need — to bring authentic, pure, and spiritually potent pooja materials directly to every household that holds its rituals sacred. In a market flooded with adulterated incense, synthetic fragrances, and chemically treated samagri, we chose the harder path: sourcing directly from traditional artisans, forest gatherers, and certified organic farms across Bharat.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🌿</div>
+            <div>
+              <div class="pillar-title">Directly Sourced from Artisans</div>
+              <div class="pillar-desc">We partner with farmers in Rajasthan, Uttarakhand & South India — cutting out all middlemen.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📜</div>
+            <div>
+              <div class="pillar-title">Ancient Formulations, Revived</div>
+              <div class="pillar-desc">Every blend follows Ayurvedic and Vedic texts, reviewed by practising pandits and vaidyas.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🧪</div>
+            <div>
+              <div class="pillar-title">Third-Party Lab Certified</div>
+              <div class="pillar-desc">Each batch is independently tested for purity, heavy metals, and microbial safety. No exceptions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-strip"><div class="ds-line"></div><div class="ds-icon">✦</div><div class="ds-line"></div></div>
+
+<!-- ══════════════════════════ VISION ══════════════════════════ -->
+<section class="vision-section" id="vision">
+  <div class="section-wrap">
+    <div class="vision-center reveal">
+      <div class="sec-kicker"><div class="kl"></div>Our Vision<div class="kl"></div></div>
+      <h2 class="sec-title" style="color:white;">A Sacred Ecosystem for <span>Every Devotee</span></h2>
+    </div>
+
+    <blockquote class="vision-statement reveal delay1">
+      We envision a future where <em>no devotee ever has to compromise</em> on the purity of their offering. Where a grandmother in a village and a family in a city apartment both have access to the same sacred, unadulterated ingredients that our ancestors used in their most auspicious yagyas.
+    </blockquote>
+
+    <div class="vision-grid reveal delay2">
+      <div class="vision-card">
+        <span class="vc-icon">🔥</span>
+        <div class="vc-title">Preserve Vedic Traditions</div>
+        <div class="vc-body">Revive and document ancient recipes, formulas, and ritual practices that risk being lost to modernity and commercialisation.</div>
+      </div>
+      <div class="vision-card">
+        <span class="vc-icon">🌾</span>
+        <div class="vc-title">Empower Sacred Farmers</div>
+        <div class="vc-body">Build direct, fair-trade relationships with farmers who grow sacred herbs, resins, and flora. Every purchase sustains their livelihood.</div>
+      </div>
+      <div class="vision-card">
+        <span class="vc-icon">🏡</span>
+        <div class="vc-title">Bring Purity to Every Home</div>
+        <div class="vc-body">Make authenticated, lab-verified, Vedic-grade pooja materials accessible to every household across Bharat and the global diaspora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ OFFERINGS ══════════════════════════ -->
+<section class="offer-section" id="offerings">
+  <div class="section-wrap">
+    <div class="reveal" style="text-align:center;">
+      <div class="sec-kicker"><div class="kl"></div>What We Offer<div class="kl"></div></div>
+      <h2 class="sec-title">Sacred Collections,<br><span>Crafted with Reverence</span></h2>
+      <p class="sec-body" style="max-width:560px;margin:0 auto;">From daily puja to grand yagyas — every offering at Yagyakart is a carefully curated expression of purity and tradition.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal delay1">
+        <div class="oc-top bg1">🔥</div>
+        <div class="oc-body">
+          <div class="oc-cat">Signature Range</div>
+          <div class="oc-title">Hawan Samagri</div>
+          <div class="oc-desc">Deluxe & Supreme blends handcrafted with guggal, loban, agaru, rose petals, kesar, and 21+ sacred herbs. Slow-burning, deeply aromatic.</div>
+        </div>
+      </div>
+      <div class="offer-card reveal delay2">
+        <div class="oc-top bg2">🌫️</div>
+        <div class="oc-body">
+          <div class="oc-cat">Fragrance Collection</div>
+          <div class="oc-title">Wet Dhoop Cones</div>
+          <div class="oc-desc">Our signature Genda-Guggal blend and multi-fragrance variants — jasmine, rose, chandan, loban. Burns clean with zero chemical smoke.</div>
+        </div>
+      </div>
+      <div class="offer-card reveal delay3">
+        <div class="oc-top bg3">💨</div>
+        <div class="oc-body">
+          <div class="oc-cat">Daily Ritual</div>
+          <div class="oc-title">Agarbatti & Incense</div>
+          <div class="oc-desc">Hand-rolled on bamboo core with natural binding. Chandan, loban, mogra, and forest blend. 60-minute slow burn per stick.</div>
+        </div>
+      </div>
+      <div class="offer-card reveal delay1">
+        <div class="oc-top bg4">🪔</div>
+        <div class="oc-body">
+          <div class="oc-cat">Light & Offering</div>
+          <div class="oc-title">Diyas, Lamps & Ghee</div>
+          <div class="oc-desc">Handmade brass & clay diyas, pure cow ghee wicks, and traditional oil lamps. Artisan-etched designs from ancient temple motifs.</div>
+        </div>
+      </div>
+      <div class="offer-card reveal delay2">
+        <div class="oc-top bg5">🌸</div>
+        <div class="oc-body">
+          <div class="oc-cat">Complete Kits</div>
+          <div class="oc-title">Puja Thali & Festival Kits</div>
+          <div class="oc-desc">Navratri, Diwali, Satyanarayan & Griha Pravesh kits. All-inclusive with thali, kumkum, chandan, camphor, and more.</div>
+        </div>
+      </div>
+      <div class="offer-card reveal delay3">
+        <div class="oc-top bg6">📿</div>
+        <div class="oc-body">
+          <div class="oc-cat">Sacred Adornments</div>
+          <div class="oc-title">Rudraksha, Mala & Herbs</div>
+          <div class="oc-desc">Certified panchmukhi rudraksha, tulsi malas, raw guggal resin, pure bhimseni camphor, and over 40 rare sacred herbs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ PROMISE ══════════════════════════ -->
+<section class="promise-section" id="promise">
+  <div class="section-wrap">
+    <div class="promise-banner reveal">
+      <div class="pb-left">
+        <div class="pb-kicker">✦ The Yagyakart Commitment ✦</div>
+        <h3 class="pb-title">Our Promise to<br><span>Every Devotee</span></h3>
+        <p class="pb-sub">
+          We believe that the sincerity of your devotion deserves equally sincere materials. Every ingredient we source, every batch we produce, and every package we ship is our silent prayer for the purity of your ritual and the peace of your home.
+        </p>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+          <button class="btn-primary" style="background:linear-gradient(135deg,#F0A800,#C85000);">Shop Sacred Collection</button>
+          <button class="btn-outline" style="border-color:rgba(255,248,220,0.4);color:rgba(255,248,220,0.75);">Read Our Story</button>
+        </div>
+      </div>
+      <div class="pb-right">
+        <div class="pb-stats-row">
+          <div class="pb-stat">
+            <div class="pb-num">50K+</div>
+            <div class="pb-lbl">Happy Devotees</div>
+          </div>
+          <div class="pb-stat">
+            <div class="pb-num">21+</div>
+            <div class="pb-lbl">Sacred Herbs</div>
+          </div>
+        </div>
+        <div class="pb-stats-row">
+          <div class="pb-stat">
+            <div class="pb-num">100%</div>
+            <div class="pb-lbl">Natural & Pure</div>
+          </div>
+          <div class="pb-stat">
+            <div class="pb-num">4.9★</div>
+            <div class="pb-lbl">Avg. Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CLOSING CTA ══════════════════════════ -->
+<section class="cta-section" id="contact">
+  <div class="section-wrap reveal">
+    <span class="cta-om">ॐ</span>
+    <h2 class="cta-title">Begin Your Sacred Journey Today</h2>
+    <p class="cta-sub">Let every flame you light, every prayer you offer, be carried by the purest ingredients from the heart of Bharat.</p>
+    <div class="cta-buttons">
+      <button class="btn-primary" style="font-size:13.5px;padding:14px 38px;">🛒 Shop Now</button>
+      <button class="btn-outline" style="font-size:13.5px;padding:14px 38px;">📞 Contact Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <div class="footer-logo-text">yagyakart</div>
+      <div class="footer-shloka">यत्र विश्वं भवत्येकनीड़म् — Where the World Becomes One</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">About Us</a>
+      <a href="#">Our Vision</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Yagyakart. All rights reserved. Made with devotion in Bharat 🇮🇳 &nbsp;|&nbsp; Easing Your Spiritual Journey
+  </div>
+</footer>
+
+<!-- ══════════════════════════ SCRIPTS ══════════════════════════ -->
+<script>
+// Floating particles in hero
+(function() {
+  const hero = document.querySelector('.hero');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random() * 5 + 2;
+    const colors = ['#F0C040','#E8650A','#C8992A','#FFB300'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      background:${color};
+      left:${5 + Math.random() * 90}%;
+      bottom:${Math.random() * 15 + 2}%;
+      --d:${(Math.random() - 0.5) * 70}px;
+      animation-duration:${4 + Math.random() * 6}s;
+      animation-delay:${Math.random() * 6}s;
+      opacity:0;
+      box-shadow: 0 0 ${Math.round(sz * 2)}px ${color};
+    `;
+    hero.appendChild(p);
+  }
+})();
+
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
