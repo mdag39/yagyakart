@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yagyakart Shop — Coming Soon</title>
+<meta name="description" content="Yagyakart shop is opening soon. Connect on WhatsApp for updates and assistance.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#E8650A">
+<link rel="canonical" href="https://yagyakart.com/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yagyakart Shop — Coming Soon">
+<meta property="og:description" content="Our sacred shop experience is coming soon. Connect on WhatsApp for updates.">
+<meta property="og:url" content="https://yagyakart.com/shop.html">
+<meta property="og:image" content="https://yagyakart.com/Yagyakart.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yagyakart Shop — Coming Soon">
+<meta name="twitter:description" content="Our sacred shop experience is coming soon. Connect on WhatsApp for updates.">
+<meta name="twitter:image" content="https://yagyakart.com/Yagyakart.png">
+<link rel="icon" type="image/png" href="Yagyakart.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --saffron: #E8650A;
+  --gold: #C8992A;
+  --cream: #FFF8DC;
+  --cream-dk: #F5EDCA;
+  --crimson: #7B1212;
+  --brown-dk: #2B0F00;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'EB Garamond', serif;
+  color: var(--brown-dk);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% -20%, rgba(240,192,64,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 90% 70%, rgba(232,101,10,0.1) 0%, transparent 55%),
+    linear-gradient(180deg, #FFFAE0 0%, var(--cream) 50%, #F9EDBA 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+.shop-card {
+  width: min(760px, 100%);
+  border: 1px solid rgba(200,153,42,0.35);
+  border-radius: 14px;
+  background: rgba(255, 248, 220, 0.8);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 20px 50px rgba(123,18,18,0.12);
+  padding: 52px 30px;
+  text-align: center;
+}
+
+.brand {
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(44px, 8.8vw, 72px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(165deg, #FF8C00 0%, #E85A00 35%, #C8400A 68%, #F0A800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 5px 14px rgba(200, 64, 10, 0.24));
+}
+
+.tagline {
+  margin-top: 8px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13.5px;
+  color: rgba(232, 101, 10, 0.84);
+  font-weight: 600;
+}
+
+.divider {
+  height: 3px;
+  width: min(420px, 80%);
+  margin: 26px auto 22px;
+  background: linear-gradient(90deg, transparent, var(--saffron), var(--gold), var(--saffron), transparent);
+  border-radius: 999px;
+}
+
+.soon {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 4vw, 34px);
+  color: var(--crimson);
+}
+
+.sub {
+  margin-top: 14px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: rgba(43,15,0,0.82);
+}
+
+.support-note {
+  margin-top: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(43,15,0,0.62);
+}
+
+.actions {
+  margin-top: 34px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  padding: 13px 26px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-whatsapp {
+  color: #fff;
+  background: #25D366;
+  box-shadow: 0 8px 22px rgba(37,211,102,0.4);
+}
+
+.btn-home {
+  color: rgba(232,101,10,0.86);
+  border: 1px solid rgba(232,101,10,0.26);
+  background: rgba(255, 248, 220, 0.52);
+}
+
+.site-footer {
+  background: var(--brown-dk);
+  position: relative;
+  padding: 26px 20px 0;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7B1212, #C8992A, #E8650A, #C8992A, #7B1212);
+}
+
+.site-footer-inner {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+}
+
+.site-footer-note {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: rgba(255,248,220,0.62);
+}
+
+.site-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-logo-link img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(232,101,10,0.45));
+}
+</style>
+</head>
+<body>
+  <main class="page-main">
+    <section class="shop-card">
+      <h1 class="brand">Yagyakart</h1>
+      <p class="tagline">Easing Your Spiritual Journey</p>
+      <div class="divider"></div>
+
+      <h2 class="soon">Shop Coming Soon</h2>
+      <p class="sub">We are preparing a sacred shopping experience for you.<br>The full experience is coming soon.</p>
+      <p class="support-note">Need assistance? We are available on WhatsApp.</p>
+
+      <div class="actions">
+        <a class="btn btn-whatsapp" href="https://api.whatsapp.com/send?text=Radhe%20Radhe%20!!%20I%20would%20like%20to%20know%20more%20about%20Yagyakart%20products.%20%E2%9C%A8" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a class="btn btn-home" href="index.html">Back to Home</a>
+        <a class="btn btn-home" href="privacy.html">Privacy Policy</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="site-logo-link" href="index.html" aria-label="Yagyakart Home">
+        <img src="Yagyakart.png" alt="Yagyakart">
+      </a>
+      <div class="site-footer-note">Made with devotion in Bharat | Easing Your Spiritual Journey</div>
+    </div>
+  </footer>
+</body>
+</html>
